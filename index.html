@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Desafio 8 - Pares e Ímpares</title>
+</head>
+<body>
+ <h1>Números Pares e Ímpares</h1>
+ <input type="text" id="numeros" placeholder="Ex: 1,2,3,4,5">
+ <button onclick="separar()">Separar</button>
+ <p id="resultado"></p>
+ 
+ <script>
+   function separar() {
+     const numeros = document.getElementById("numeros").value.split(",").map(Number);
+     const pares = numeros.filter(n => n % 2 === 0);
+     const impares = numeros.filter(n => n % 2 !== 0);
+     document.getElementById("resultado").innerHTML = `
+       Pares: ${pares.join(", ")}<br>
+       Ímpares: ${impares.join(", ")}
+     `;
+   }
+ </script>
+</body>
+</html>
